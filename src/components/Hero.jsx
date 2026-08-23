@@ -110,7 +110,7 @@ export default function Hero() {
               <span className="avatar-letter">PN</span>
             </div>
             <h3 className="profile-name">Parth Navapariya</h3>
-            <p className="profile-role">Full Stack Developer</p>
+            <p className="profile-role">AI & Full Stack Developer</p>
           </div>
         </div>
       </div>
