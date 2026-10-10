@@ -4,6 +4,22 @@ import { Award, ExternalLink } from 'lucide-react';
 export default function Certifications() {
   const certifications = [
     {
+      title: 'NSDC Certificate',
+      provider: 'National Skill Development Corporation (NSDC)',
+      date: 'Sept 2026',
+      description: 'Nationally recognized skill development certification issued by NSDC, validating professional competencies in the IT and software development domain.',
+      status: 'Certification',
+      certificate: 'https://drive.google.com/drive/folders/1AwwGxPiAjt9qtnHvxshGudrvWSnwaXiB?usp=sharing',
+    },
+    {
+      title: 'TOPS Technology Certificate',
+      provider: 'TOPS Technology',
+      date: 'Sept 2026',
+      description: 'Professional training certification from TOPS Technology, demonstrating hands-on skills in backend development with Python, Django, and REST API development.',
+      status: 'Certification',
+      certificate: 'https://drive.google.com/drive/folders/1AwwGxPiAjt9qtnHvxshGudrvWSnwaXiB?usp=sharing',
+    },
+    {
       title: 'Web Designing',
       provider: 'Vinayak Computer Academy',
       date: '2026 – Present',

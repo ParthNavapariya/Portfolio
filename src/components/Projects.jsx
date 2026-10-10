@@ -4,6 +4,19 @@ import { ExternalLink } from 'lucide-react';
 export default function Projects() {
   const projects = [
     {
+      title: 'Smart Inventory & Reorder Platform',
+      description: 'A Django REST Framework backend for managing products, inventory, suppliers, and sales. Features Google & JWT authentication, role-based access (Owner/Staff), automatic stock deduction, low stock alerts, reorder suggestions, purchase orders, and Stripe test payment integration.',
+      tags: ['Python', 'Django', 'DRF', 'MySQL', 'JWT', 'Google OAuth', 'Stripe'],
+      github: 'https://github.com/ParthNavapariya/smart-inventor',
+    },
+    {
+      title: 'Django Food Ordering API',
+      description: 'A RESTful Food Ordering API built with Django & Django REST Framework. Features token-based authentication, full CRUD operations for Categories, Menu Items, Orders, and Order Items. Deployed live on PythonAnywhere.',
+      tags: ['Python', 'Django', 'REST API', 'DRF', 'Token Auth'],
+      github: 'https://github.com/ParthNavapariya/django-food-ordering-api',
+      demo: 'https://parth07.pythonanywhere.com/api/',
+    },
+    {
       title: 'Dhapu Organics',
       description: 'Factory Direct Organic Fertilizers — A professional e-commerce style website for an organic fertilizers brand. Showcases products, company values, and allows customers to explore factory-direct offerings.',
       tags: ['HTML', 'CSS', 'JavaScript'],
