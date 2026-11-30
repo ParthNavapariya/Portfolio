@@ -14,7 +14,7 @@ export default function Navbar({ isLightTheme, toggleTheme }) {
         setScrolled(false);
       }
 
-      const sections = ['about', 'skills', 'projects', 'experience', 'certifications', 'contact'];
+      const sections = ['about', 'skills', 'projects', 'freelance', 'experience', 'certifications', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -38,6 +38,7 @@ export default function Navbar({ isLightTheme, toggleTheme }) {
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
+    { name: 'Freelance', href: '#freelance' },
     { name: 'Experience', href: '#experience' },
     { name: 'Certifications', href: '#certifications' },
     { name: 'Contact', href: '#contact' },

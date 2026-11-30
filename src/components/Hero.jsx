@@ -1,14 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Mail, ChevronDown, Database, Check, Sparkles } from 'lucide-react';
 
+const ROLES = [
+  'Full Stack Developer',
+  'Python & Django Specialist',
+  'Freelance Backend & API Architect',
+  'React & Modern UI Developer',
+];
+
 export default function Hero() {
-  const roles = ['Full Stack Developer', 'React & Frontend Enthusiast', 'Python & Django Developer', 'REST API Architect'];
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const currentRole = roles[currentRoleIndex];
+    const currentRole = ROLES[currentRoleIndex];
     const typingSpeed = isDeleting ? 40 : 80;
 
     const timeout = setTimeout(() => {
@@ -21,7 +27,7 @@ export default function Hero() {
         setDisplayedText(currentRole.substring(0, displayedText.length - 1));
         if (displayedText === '') {
           setIsDeleting(false);
-          setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+          setCurrentRoleIndex((prev) => (prev + 1) % ROLES.length);
         }
       }
     }, typingSpeed);
