@@ -18,7 +18,7 @@ import {
   Trash2,
 } from 'lucide-react';
 
-const STORAGE_KEY = 'pn_client_verified_reviews_v2';
+const STORAGE_KEY = 'pn_client_verified_reviews_v3';
 const WHATSAPP_NUMBER = '919574155158';
 
 // Authentic Google "G" Icon
@@ -57,72 +57,28 @@ const maskEmail = (email) => {
   return `${user.slice(0, 2)}***${user.slice(-1)}@${domain}`;
 };
 
-// Verified Client Reviews with Google Verification
+// Verified Client Reviews
 const DEFAULT_REVIEWS = [
   {
-    id: 'rev-google-1',
-    projectTitle: 'High-Performance Inventory REST API & Microservices',
-    category: 'Backend & APIs',
-    clientName: 'Alex Johnson',
-    clientRole: 'Founder & CTO',
-    company: 'TechScale Labs',
-    location: 'London, UK 🇬🇧',
-    rating: 5,
-    date: 'Recent Delivery',
-    duration: '3 Weeks Delivery',
-    metric: 'Reduced database query response time by 55% under heavy load',
-    deliverables: ['Python', 'Django REST', 'PostgreSQL', 'Redis', 'Docker'],
-    review:
-      'Parth engineered an exceptionally clean, robust backend architecture for our platform. His expertise in relational database indexing, Redis caching, and RESTful API standards is outstanding. Communication was prompt, and the release went live without a single glitch. Highly recommended backend developer!',
-    verified: true,
-    isGoogleVerified: true,
-    googleEmail: 'alex.techscale@gmail.com',
-    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-    helpfulCount: 5,
-    avatarColor: 'linear-gradient(135deg, #4285F4, #34A853)',
-  },
-  {
-    id: 'rev-google-2',
-    projectTitle: 'Automated Billing Pipeline & Stripe Subscription Integration',
-    category: 'Automation & Cloud',
-    clientName: 'David Chen',
-    clientRole: 'Product Lead',
-    company: 'Apex Automations',
-    location: 'San Francisco, USA 🇺🇸',
+    id: 'rev-hk-enterprise',
+    projectTitle: 'HK Enterprise Business Website',
+    category: 'Frontend',
+    clientName: 'Mayur Sakaria',
+    clientRole: 'Founder at HK Enterprise',
+    company: 'HK Enterprise',
+    location: 'Rajkot, Gujarat, India',
     rating: 5,
     date: 'Completed on Schedule',
-    duration: '2 Weeks Delivery',
-    metric: 'Processed $120k+ MRR with 99.98% webhook delivery reliability',
-    deliverables: ['FastAPI', 'Celery', 'Stripe API', 'PostgreSQL', 'AWS'],
+    duration: 'Completed on Schedule',
+    metric: 'Professional Business Website with Responsive Design',
+    deliverables: ['React', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'GSAP'],
     review:
-      'Working with Parth was an absolute pleasure. He built our automated Stripe billing webhooks and background queue workers with exceptional precision. Every edge case, retry logic, and security verification was thoroughly covered. A dependable engineer you can trust with mission-critical systems.',
+      'We are happy with the website developed for HK Enterprise. The design is professional, modern, and user-friendly. The product presentation and overall website experience are excellent. Communication was smooth, and the project was handled with dedication. Highly recommended!',
     verified: true,
     isGoogleVerified: true,
-    googleEmail: 'david.apex@gmail.com',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
-    helpfulCount: 4,
-    avatarColor: 'linear-gradient(135deg, #06B6D4, #3B82F6)',
-  },
-  {
-    id: 'rev-google-3',
-    projectTitle: 'Full-Stack SaaS MVP & Role-Based Access Authentication Engine',
-    category: 'Full Stack App',
-    clientName: 'Rohan Mehta',
-    clientRole: 'Co-Founder',
-    company: 'CloudPulse Analytics',
-    location: 'Bengaluru, India 🇮🇳',
-    rating: 5,
-    date: 'Completed on Schedule',
-    duration: '4 Weeks Delivery',
-    metric: 'Sub-45ms API response latency with secure JWT & RBAC',
-    deliverables: ['Django', 'Python', 'React', 'JWT Auth', 'PostgreSQL'],
-    review:
-      'Parth exceeded all expectations on our core SaaS MVP. From complex role-based access controls to high-speed analytical query endpoints, the architecture was rock-solid and cleanly structured. He understood our product vision effortlessly and delivered ahead of deadline. Will definitely collaborate again!',
-    verified: true,
-    isGoogleVerified: true,
-    googleEmail: 'rohan.cloudpulse@gmail.com',
-    avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
-    helpfulCount: 6,
+    googleEmail: 'hk7@gmail.com',
+    avatarUrl: '',
+    helpfulCount: 1,
     avatarColor: 'linear-gradient(135deg, #8B5CF6, #EC4899)',
   },
 ];
