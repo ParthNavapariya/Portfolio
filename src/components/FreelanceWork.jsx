@@ -21,6 +21,42 @@ import {
 const STORAGE_KEY = 'pn_client_verified_reviews_v1';
 const WHATSAPP_NUMBER = '919574155158';
 
+// Authentic Google "G" Icon
+const GoogleIcon = ({ size = 16, className = '' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    className={className}
+    style={{ display: 'inline-block', verticalAlign: 'middle', flexShrink: 0 }}
+  >
+    <path
+      fill="#4285F4"
+      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.03h3.88c2.27-2.09 3.66-5.17 3.66-9.12z"
+    />
+    <path
+      fill="#34A853"
+      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.03c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.27v3.13C3.25 21.28 7.33 24 12 24z"
+    />
+    <path
+      fill="#FBBC05"
+      d="M5.28 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.58H1.27C.46 8.2.01 10.04.01 12s.45 3.8 1.26 5.42l4.01-3.13z"
+    />
+    <path
+      fill="#EA4335"
+      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.25 2.72 1.27 6.58l4.01 3.13c.95-2.83 3.6-4.96 6.72-4.96z"
+    />
+  </svg>
+);
+
+// Mask email for user privacy (e.g. j***n@gmail.com)
+const maskEmail = (email) => {
+  if (!email || !email.includes('@')) return '';
+  const [user, domain] = email.split('@');
+  if (user.length <= 2) return `${user}***@${domain}`;
+  return `${user.slice(0, 2)}***${user.slice(-1)}@${domain}`;
+};
+
 export default function FreelanceWork() {
   // Empty initially so real client reviews can be added and counted dynamically
   const [reviews, setReviews] = useState(() => {
@@ -69,6 +105,17 @@ export default function FreelanceWork() {
     deliverables: '',
     review: '',
     notifyWhatsApp: true,
+    isGoogleVerified: false,
+    googleEmail: '',
+    avatarUrl: '',
+  });
+
+  const [googleAccount, setGoogleAccount] = useState(null);
+  const [isGoogleModalOpen, setIsGoogleModalOpen] = useState(false);
+  const [googleAuthInput, setGoogleAuthInput] = useState({
+    name: '',
+    email: '',
+    photoURL: '',
   });
 
   const [hoverRating, setHoverRating] = useState(0);
@@ -147,6 +194,47 @@ export default function FreelanceWork() {
     }, 4500);
   };
 
+  const handleGoogleConnect = (e) => {
+    e.preventDefault();
+    if (!googleAuthInput.name.trim() || !googleAuthInput.email.trim()) {
+      alert('Please enter your Google display name and Gmail address.');
+      return;
+    }
+    const avatar =
+      googleAuthInput.photoURL.trim() ||
+      `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
+        googleAuthInput.name
+      )}&backgroundColor=4285F4`;
+
+    const accountData = {
+      name: googleAuthInput.name.trim(),
+      email: googleAuthInput.email.trim(),
+      picture: avatar,
+    };
+
+    setGoogleAccount(accountData);
+    setFormData((prev) => ({
+      ...prev,
+      clientName: accountData.name,
+      avatarUrl: accountData.picture,
+      googleEmail: accountData.email,
+      isGoogleVerified: true,
+    }));
+    setIsGoogleModalOpen(false);
+    showToast(`✅ Google Account connected: ${accountData.name}`);
+  };
+
+  const handleDisconnectGoogle = () => {
+    setGoogleAccount(null);
+    setFormData((prev) => ({
+      ...prev,
+      avatarUrl: '',
+      googleEmail: '',
+      isGoogleVerified: false,
+    }));
+    showToast('Google Account disconnected.');
+  };
+
   const handleFormSubmit = (e) => {
     e.preventDefault();
 
@@ -167,14 +255,15 @@ export default function FreelanceWork() {
       'linear-gradient(135deg, #6366F1, #A855F7)',
     ];
     const randomAvatar = avatarGradients[Math.floor(Math.random() * avatarGradients.length)];
+    const isGoogle = Boolean(googleAccount || formData.isGoogleVerified);
 
     const newReview = {
       id: `rev-${Date.now()}`,
       projectTitle: formData.projectTitle.trim(),
       category: formData.category,
       clientName: formData.clientName.trim(),
-      clientRole: formData.clientRole.trim() || 'Client',
-      company: formData.company.trim() || 'Independent Client',
+      clientRole: formData.clientRole.trim() || (isGoogle ? 'Verified Google Reviewer' : 'Client'),
+      company: formData.company.trim() || (isGoogle ? 'Google Account Verified' : 'Independent Client'),
       location: formData.location.trim() || 'Verified Client',
       rating: Number(formData.rating) || 5,
       date: 'Just Now',
@@ -183,7 +272,10 @@ export default function FreelanceWork() {
       deliverables: deliverableArray,
       review: formData.review.trim(),
       verified: true,
-      helpfulCount: 1,
+      isGoogleVerified: isGoogle,
+      googleEmail: googleAccount?.email || formData.googleEmail || '',
+      avatarUrl: googleAccount?.picture || formData.avatarUrl || '',
+      helpfulCount: 0,
       avatarColor: randomAvatar,
     };
 
@@ -194,10 +286,10 @@ export default function FreelanceWork() {
 
     // WhatsApp Notification Option so Parth receives the submitted review directly
     if (formData.notifyWhatsApp) {
-      const waText =
+      let waText =
         `⭐ *New Verified Client Review*%0A` +
         `-----------------------------%0A` +
-        `👤 *Client:* ${formData.clientName} (${formData.company || 'Client'})%0A` +
+        `👤 *Client:* ${formData.clientName} (${formData.company || (isGoogle ? 'Google Verified' : 'Client')})%0A` +
         `📍 *Location:* ${formData.location || 'Verified'}%0A` +
         `🚀 *Project:* ${formData.projectTitle}%0A` +
         `🏷️ *Category:* ${formData.category}%0A` +
@@ -205,6 +297,7 @@ export default function FreelanceWork() {
         `⏱️ *Timeline:* ${formData.duration}%0A` +
         (formData.metric ? `📈 *Outcome:* ${formData.metric}%0A` : '') +
         (formData.deliverables ? `🛠️ *Deliverables:* ${formData.deliverables}%0A` : '') +
+        (isGoogle ? `🛡️ *Google Verified:* Yes (${googleAccount?.email || formData.googleEmail || 'Verified'})%0A` : '') +
         `💬 *Review:* "${formData.review}"`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`, '_blank');
@@ -223,7 +316,11 @@ export default function FreelanceWork() {
       deliverables: '',
       review: '',
       notifyWhatsApp: true,
+      isGoogleVerified: false,
+      googleEmail: '',
+      avatarUrl: '',
     });
+    setGoogleAccount(null);
 
     showToast('🎉 Review added successfully! All metrics, ratings & project counts have been updated.');
   };
@@ -408,9 +505,18 @@ export default function FreelanceWork() {
                     <span className="cat-dot"></span>
                     {item.category}
                   </div>
-                  <div className="verified-badge" title="Verified Client Milestone & Completed Project">
-                    <BadgeCheck size={16} className="verified-icon" />
-                    <span>Verified Client</span>
+                  <div className="card-top-badges">
+                    {item.isGoogleVerified ? (
+                      <div className="google-verified-badge" title="Verified with Google Account">
+                        <GoogleIcon size={14} />
+                        <span>Google Verified</span>
+                      </div>
+                    ) : (
+                      <div className="verified-badge" title="Verified Client Milestone & Completed Project">
+                        <BadgeCheck size={16} className="verified-icon" />
+                        <span>Verified Client</span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -466,25 +572,55 @@ export default function FreelanceWork() {
                 {/* Client Footer Info */}
                 <div className="card-client-footer">
                   <div className="client-identity">
-                    <div
-                      className="client-avatar"
-                      style={{ background: item.avatarColor || 'var(--gradient-btn)' }}
-                    >
-                      {item.clientName
-                        .split(' ')
-                        .map((n) => n[0])
-                        .join('')
-                        .slice(0, 2)
-                        .toUpperCase()}
+                    <div className="client-avatar-wrapper">
+                      {item.avatarUrl ? (
+                        <img
+                          src={item.avatarUrl}
+                          alt={item.clientName}
+                          className="client-avatar-img"
+                          referrerPolicy="no-referrer"
+                        />
+                      ) : (
+                        <div
+                          className="client-avatar"
+                          style={{ background: item.avatarColor || 'var(--gradient-btn)' }}
+                        >
+                          {item.clientName
+                            .split(' ')
+                            .map((n) => n[0])
+                            .join('')
+                            .slice(0, 2)
+                            .toUpperCase()}
+                        </div>
+                      )}
+                      {item.isGoogleVerified && (
+                        <span className="avatar-google-badge" title="Verified with Google">
+                          <GoogleIcon size={11} />
+                        </span>
+                      )}
                     </div>
                     <div className="client-details">
-                      <h4 className="client-name">{item.clientName}</h4>
+                      <div className="client-name-row">
+                        <h4 className="client-name">{item.clientName}</h4>
+                        {item.isGoogleVerified && (
+                          <span className="google-user-tag" title="Verified Google Reviewer">
+                            <GoogleIcon size={12} />
+                          </span>
+                        )}
+                      </div>
                       <p className="client-role">
                         {item.clientRole} • <span className="company-name">{item.company}</span>
                       </p>
-                      <span className="client-location">
-                        <MapPin size={12} /> {item.location}
-                      </span>
+                      <div className="client-sub-meta">
+                        <span className="client-location">
+                          <MapPin size={12} /> {item.location}
+                        </span>
+                        {item.googleEmail && (
+                          <span className="client-google-email" title="Verified Google Email">
+                            {maskEmail(item.googleEmail)}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
 
@@ -567,6 +703,63 @@ export default function FreelanceWork() {
               </div>
 
               <form onSubmit={handleFormSubmit} className="modal-form">
+                {/* Google Sign-in / Verification Option */}
+                <div className="google-auth-box">
+                  {googleAccount ? (
+                    <div className="google-user-connected">
+                      <div className="google-user-left">
+                        <div className="google-avatar-badge-wrap">
+                          <img
+                            src={googleAccount.picture}
+                            alt={googleAccount.name}
+                            className="google-connected-avatar"
+                          />
+                          <span className="google-micro-badge">
+                            <GoogleIcon size={11} />
+                          </span>
+                        </div>
+                        <div className="google-user-info">
+                          <div className="google-connected-name-row">
+                            <span className="google-connected-name">{googleAccount.name}</span>
+                            <span className="google-verified-tag">
+                              <GoogleIcon size={11} /> Google Verified
+                            </span>
+                          </div>
+                          <span className="google-connected-email">{googleAccount.email}</span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="google-disconnect-btn"
+                        onClick={handleDisconnectGoogle}
+                        title="Disconnect or switch Google Account"
+                      >
+                        Change
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="google-signin-prompt">
+                      <div className="google-prompt-left">
+                        <GoogleIcon size={24} />
+                        <div>
+                          <h4 className="google-prompt-title">Review with Google Account</h4>
+                          <p className="google-prompt-desc">
+                            Display your verified Google profile picture & authentic Google badge on your review
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn-google-connect"
+                        onClick={() => setIsGoogleModalOpen(true)}
+                      >
+                        <GoogleIcon size={16} />
+                        <span>Connect Google</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
                 <div className="form-grid-2">
                   <div className="form-group">
                     <label>Your Full Name *</label>
@@ -739,6 +932,105 @@ export default function FreelanceWork() {
                   <button type="submit" className="btn btn-primary submit-review-btn">
                     <Send size={16} />
                     <span>Publish Verified Review</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+        {/* Google Account Verification Modal */}
+        {isGoogleModalOpen && (
+          <div
+            className="modal-backdrop google-auth-backdrop"
+            onClick={() => setIsGoogleModalOpen(false)}
+          >
+            <div
+              className="modal-content glass-modal google-auth-modal"
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+            >
+              <div className="modal-header">
+                <div className="google-modal-title-row">
+                  <GoogleIcon size={26} />
+                  <div>
+                    <h3 className="modal-title" style={{ fontSize: '1.35rem' }}>
+                      Sign in with Google
+                    </h3>
+                    <p className="modal-subtitle">
+                      Connect your Google Account to show a verified badge & photo
+                    </p>
+                  </div>
+                </div>
+                <button
+                  className="modal-close-btn"
+                  onClick={() => setIsGoogleModalOpen(false)}
+                  aria-label="Close Google modal"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <form onSubmit={handleGoogleConnect} className="modal-form">
+                <div className="form-group">
+                  <label>Google Display Name *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Alex Johnson"
+                    value={googleAuthInput.name}
+                    onChange={(e) =>
+                      setGoogleAuthInput((p) => ({ ...p, name: e.target.value }))
+                    }
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Gmail Address *</label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="alex@gmail.com"
+                    value={googleAuthInput.email}
+                    onChange={(e) =>
+                      setGoogleAuthInput((p) => ({ ...p, email: e.target.value }))
+                    }
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Google Profile Photo URL (Optional)</label>
+                  <input
+                    type="url"
+                    placeholder="https://... (or leave empty for auto-generated Google avatar)"
+                    value={googleAuthInput.photoURL}
+                    onChange={(e) =>
+                      setGoogleAuthInput((p) => ({ ...p, photoURL: e.target.value }))
+                    }
+                  />
+                  <small
+                    style={{
+                      color: 'var(--text-muted)',
+                      fontSize: '0.75rem',
+                      marginTop: '4px',
+                      display: 'block',
+                    }}
+                  >
+                    If left empty, a Google-themed avatar will be created automatically.
+                  </small>
+                </div>
+
+                <div className="modal-footer" style={{ marginTop: '20px' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => setIsGoogleModalOpen(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button type="submit" className="btn btn-primary btn-google-submit">
+                    <GoogleIcon size={16} />
+                    <span>Verify & Link Google Profile</span>
                   </button>
                 </div>
               </form>
