@@ -3024,32 +3024,109 @@ body.light-theme .star-empty {
     background: rgba(239, 68, 68, 0.1);
 }
 
-/* Google Auth Modal */
-.google-auth-backdrop {
-    z-index: 1050;
+/* Google Inline Connect Panel */
+.google-inline-connect-panel {
+    margin-top: 12px;
+    padding: 18px 20px;
+    background: rgba(18, 18, 32, 0.7);
+    border: 1px solid rgba(66, 133, 244, 0.35);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeIn 0.2s ease-in-out;
 }
 
-.google-auth-modal {
-    max-width: 480px;
-}
-
-.google-modal-title-row {
+.google-quick-preset {
     display: flex;
     align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: rgba(66, 133, 244, 0.08);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed rgba(66, 133, 244, 0.3);
+}
+
+.quick-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #4285F4;
+}
+
+.btn-quick-google {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #ffffff;
+    color: #202124;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    border: 1px solid #dadce0;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    transition: all var(--transition-fast);
+}
+
+.btn-quick-google:hover {
+    background: #f8fafd;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(66, 133, 244, 0.25);
+}
+
+.google-divider {
+    text-align: center;
+    position: relative;
+    margin: 4px 0;
+}
+
+.google-divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.google-divider span {
+    position: relative;
+    background: #151528;
+    padding: 0 12px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+
+.google-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
 }
 
-.btn-google-submit {
+.btn-link-google-submit {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    background: #4285F4 !important;
-    border-color: #4285F4 !important;
-    color: #ffffff !important;
+    padding: 10px 18px;
+    background: #4285F4;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(66, 133, 244, 0.35);
+    transition: all var(--transition-fast);
+    margin-top: 4px;
 }
 
-.btn-google-submit:hover {
-    background: #3367d6 !important;
+.btn-link-google-submit:hover {
+    background: #3367d6;
+    transform: translateY(-1px);
 }
 
 .form-grid-2 {

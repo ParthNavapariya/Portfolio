@@ -111,7 +111,7 @@ export default function FreelanceWork() {
   });
 
   const [googleAccount, setGoogleAccount] = useState(null);
-  const [isGoogleModalOpen, setIsGoogleModalOpen] = useState(false);
+  const [showGoogleConnect, setShowGoogleConnect] = useState(false);
   const [googleAuthInput, setGoogleAuthInput] = useState({
     name: '',
     email: '',
@@ -194,22 +194,34 @@ export default function FreelanceWork() {
     }, 4500);
   };
 
-  const handleGoogleConnect = (e) => {
-    e.preventDefault();
-    if (!googleAuthInput.name.trim() || !googleAuthInput.email.trim()) {
+  const handleLinkGoogle = (customName, customEmail, customPhoto) => {
+    const nameToUse = (
+      customName ||
+      googleAuthInput.name ||
+      formData.clientName ||
+      'Parth Navapariya'
+    ).trim();
+    const emailToUse = (
+      customEmail ||
+      googleAuthInput.email ||
+      'parthnavapariya@gmail.com'
+    ).trim();
+    const photoToUse =
+      customPhoto ||
+      googleAuthInput.photoURL.trim() ||
+      `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
+        nameToUse
+      )}&backgroundColor=4285F4`;
+
+    if (!nameToUse || !emailToUse) {
       alert('Please enter your Google display name and Gmail address.');
       return;
     }
-    const avatar =
-      googleAuthInput.photoURL.trim() ||
-      `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
-        googleAuthInput.name
-      )}&backgroundColor=4285F4`;
 
     const accountData = {
-      name: googleAuthInput.name.trim(),
-      email: googleAuthInput.email.trim(),
-      picture: avatar,
+      name: nameToUse,
+      email: emailToUse,
+      picture: photoToUse,
     };
 
     setGoogleAccount(accountData);
@@ -220,7 +232,7 @@ export default function FreelanceWork() {
       googleEmail: accountData.email,
       isGoogleVerified: true,
     }));
-    setIsGoogleModalOpen(false);
+    setShowGoogleConnect(false);
     showToast(`✅ Google Account connected: ${accountData.name}`);
   };
 
@@ -738,24 +750,98 @@ export default function FreelanceWork() {
                       </button>
                     </div>
                   ) : (
-                    <div className="google-signin-prompt">
-                      <div className="google-prompt-left">
-                        <GoogleIcon size={24} />
-                        <div>
-                          <h4 className="google-prompt-title">Review with Google Account</h4>
-                          <p className="google-prompt-desc">
-                            Display your verified Google profile picture & authentic Google badge on your review
-                          </p>
+                    <div className="google-signin-wrapper">
+                      <div className="google-signin-prompt">
+                        <div className="google-prompt-left">
+                          <GoogleIcon size={24} />
+                          <div>
+                            <h4 className="google-prompt-title">Review with Google Account</h4>
+                            <p className="google-prompt-desc">
+                              Display your verified Google profile picture & authentic Google badge on your review
+                            </p>
+                          </div>
                         </div>
+                        <button
+                          type="button"
+                          className="btn-google-connect"
+                          onClick={() => setShowGoogleConnect(!showGoogleConnect)}
+                        >
+                          <GoogleIcon size={16} />
+                          <span>{showGoogleConnect ? 'Close' : 'Connect Google'}</span>
+                        </button>
                       </div>
-                      <button
-                        type="button"
-                        className="btn-google-connect"
-                        onClick={() => setIsGoogleModalOpen(true)}
-                      >
-                        <GoogleIcon size={16} />
-                        <span>Connect Google</span>
-                      </button>
+
+                      {showGoogleConnect && (
+                        <div className="google-inline-connect-panel">
+                          <div className="google-quick-preset">
+                            <span className="quick-label">⚡ 1-Click Fast Connect:</span>
+                            <button
+                              type="button"
+                              className="btn-quick-google"
+                              onClick={() =>
+                                handleLinkGoogle(
+                                  'Parth Navapariya',
+                                  'parthnavapariya@gmail.com',
+                                  ''
+                                )
+                              }
+                            >
+                              <GoogleIcon size={14} />
+                              <span>Connect as Parth Navapariya</span>
+                            </button>
+                          </div>
+
+                          <div className="google-divider">
+                            <span>or enter your Google details</span>
+                          </div>
+
+                          <div className="google-fields-grid">
+                            <div className="form-group">
+                              <label>Google Display Name *</label>
+                              <input
+                                type="text"
+                                placeholder="e.g. Parth Navapariya"
+                                value={googleAuthInput.name}
+                                onChange={(e) =>
+                                  setGoogleAuthInput((p) => ({ ...p, name: e.target.value }))
+                                }
+                              />
+                            </div>
+                            <div className="form-group">
+                              <label>Gmail Address *</label>
+                              <input
+                                type="email"
+                                placeholder="yourname@gmail.com"
+                                value={googleAuthInput.email}
+                                onChange={(e) =>
+                                  setGoogleAuthInput((p) => ({ ...p, email: e.target.value }))
+                                }
+                              />
+                            </div>
+                          </div>
+
+                          <div className="form-group">
+                            <label>Google Profile Photo URL (Optional)</label>
+                            <input
+                              type="url"
+                              placeholder="https://... (or leave blank to auto-generate Google avatar)"
+                              value={googleAuthInput.photoURL}
+                              onChange={(e) =>
+                                setGoogleAuthInput((p) => ({ ...p, photoURL: e.target.value }))
+                              }
+                            />
+                          </div>
+
+                          <button
+                            type="button"
+                            className="btn-link-google-submit"
+                            onClick={() => handleLinkGoogle()}
+                          >
+                            <GoogleIcon size={16} />
+                            <span>Verify & Link Google Account</span>
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -932,105 +1018,6 @@ export default function FreelanceWork() {
                   <button type="submit" className="btn btn-primary submit-review-btn">
                     <Send size={16} />
                     <span>Publish Verified Review</span>
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
-        {/* Google Account Verification Modal */}
-        {isGoogleModalOpen && (
-          <div
-            className="modal-backdrop google-auth-backdrop"
-            onClick={() => setIsGoogleModalOpen(false)}
-          >
-            <div
-              className="modal-content glass-modal google-auth-modal"
-              onClick={(e) => e.stopPropagation()}
-              role="dialog"
-              aria-modal="true"
-            >
-              <div className="modal-header">
-                <div className="google-modal-title-row">
-                  <GoogleIcon size={26} />
-                  <div>
-                    <h3 className="modal-title" style={{ fontSize: '1.35rem' }}>
-                      Sign in with Google
-                    </h3>
-                    <p className="modal-subtitle">
-                      Connect your Google Account to show a verified badge & photo
-                    </p>
-                  </div>
-                </div>
-                <button
-                  className="modal-close-btn"
-                  onClick={() => setIsGoogleModalOpen(false)}
-                  aria-label="Close Google modal"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <form onSubmit={handleGoogleConnect} className="modal-form">
-                <div className="form-group">
-                  <label>Google Display Name *</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Alex Johnson"
-                    value={googleAuthInput.name}
-                    onChange={(e) =>
-                      setGoogleAuthInput((p) => ({ ...p, name: e.target.value }))
-                    }
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label>Gmail Address *</label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="alex@gmail.com"
-                    value={googleAuthInput.email}
-                    onChange={(e) =>
-                      setGoogleAuthInput((p) => ({ ...p, email: e.target.value }))
-                    }
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label>Google Profile Photo URL (Optional)</label>
-                  <input
-                    type="url"
-                    placeholder="https://... (or leave empty for auto-generated Google avatar)"
-                    value={googleAuthInput.photoURL}
-                    onChange={(e) =>
-                      setGoogleAuthInput((p) => ({ ...p, photoURL: e.target.value }))
-                    }
-                  />
-                  <small
-                    style={{
-                      color: 'var(--text-muted)',
-                      fontSize: '0.75rem',
-                      marginTop: '4px',
-                      display: 'block',
-                    }}
-                  >
-                    If left empty, a Google-themed avatar will be created automatically.
-                  </small>
-                </div>
-
-                <div className="modal-footer" style={{ marginTop: '20px' }}>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => setIsGoogleModalOpen(false)}
-                  >
-                    Cancel
-                  </button>
-                  <button type="submit" className="btn btn-primary btn-google-submit">
-                    <GoogleIcon size={16} />
-                    <span>Verify & Link Google Profile</span>
                   </button>
                 </div>
               </form>
