@@ -2247,25 +2247,6 @@ body.light-theme .bg-glow-orb {
     box-shadow: 0 20px 40px rgba(124, 58, 237, 0.16), 0 0 20px rgba(99, 102, 241, 0.1);
 }
 
-.freelance-card.is-new-review {
-    border-color: var(--accent-cyan);
-    box-shadow: 0 0 25px rgba(6, 182, 212, 0.25);
-}
-
-.freelance-card.is-new-review::after {
-    content: "JUST ADDED";
-    position: absolute;
-    top: 14px;
-    right: -32px;
-    background: var(--accent-cyan);
-    color: #0B0B14;
-    font-size: 0.65rem;
-    font-weight: 800;
-    padding: 4px 34px;
-    transform: rotate(45deg);
-    letter-spacing: 0.08em;
-}
-
 /* Card Top Bar */
 .card-top-bar {
     display: flex;
@@ -2512,6 +2493,29 @@ body.light-theme .star-empty {
 
 .card-footer-actions {
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.delete-review-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-full);
+    background: rgba(239, 68, 68, 0.08);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.delete-review-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    transform: translateY(-1px);
 }
 
 .helpful-btn {

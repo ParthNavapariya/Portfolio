@@ -15,6 +15,7 @@ import {
   MessageSquare,
   ThumbsUp,
   MapPin,
+  Trash2,
 } from 'lucide-react';
 
 const STORAGE_KEY = 'pn_client_verified_reviews_v1';
@@ -32,7 +33,14 @@ export default function FreelanceWork() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
-          return parsed;
+          // Remove HK Enterprise or user-requested removals
+          const filtered = parsed.filter(
+            (r) =>
+              !r.projectTitle?.toLowerCase().includes('hk enterprise') &&
+              !r.company?.toLowerCase().includes('hk enterprise')
+          );
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+          return filtered;
         }
       }
     } catch (e) {
@@ -116,6 +124,14 @@ export default function FreelanceWork() {
     );
   };
 
+  const handleDeleteReview = (id) => {
+    if (window.confirm('Are you sure you want to delete this review?')) {
+      const updated = reviews.filter((r) => r.id !== id);
+      setReviews(updated);
+      showToast('Review deleted successfully.');
+    }
+  };
+
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData((prev) => ({
@@ -168,7 +184,6 @@ export default function FreelanceWork() {
       review: formData.review.trim(),
       verified: true,
       helpfulCount: 1,
-      isNew: true,
       avatarColor: randomAvatar,
     };
 
@@ -385,9 +400,7 @@ export default function FreelanceWork() {
             filteredReviews.map((item, index) => (
               <div
                 key={item.id}
-                className={`freelance-card reveal-on-scroll card-anim-${(index % 4) + 1} ${
-                  item.isNew ? 'is-new-review' : ''
-                }`}
+                className={`freelance-card reveal-on-scroll card-anim-${(index % 4) + 1}`}
               >
                 {/* Card Top Meta */}
                 <div className="card-top-bar">
@@ -483,6 +496,13 @@ export default function FreelanceWork() {
                     >
                       <ThumbsUp size={14} />
                       <span>{item.helpfulCount || 0}</span>
+                    </button>
+                    <button
+                      className="delete-review-btn"
+                      onClick={() => handleDeleteReview(item.id)}
+                      title="Delete review"
+                    >
+                      <Trash2 size={14} />
                     </button>
                   </div>
                 </div>
