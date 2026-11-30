@@ -18,7 +18,7 @@ import {
   Trash2,
 } from 'lucide-react';
 
-const STORAGE_KEY = 'pn_client_verified_reviews_v1';
+const STORAGE_KEY = 'pn_client_verified_reviews_v2';
 const WHATSAPP_NUMBER = '919574155158';
 
 // Authentic Google "G" Icon
@@ -130,27 +130,19 @@ const DEFAULT_REVIEWS = [
 export default function FreelanceWork() {
   const [reviews, setReviews] = useState(() => {
     try {
-      if (localStorage.getItem('pn_freelance_reviews')) {
-        localStorage.removeItem('pn_freelance_reviews');
-      }
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          const filtered = parsed.filter(
-            (r) =>
-              !r.projectTitle?.toLowerCase().includes('hk enterprise') &&
-              !r.company?.toLowerCase().includes('hk enterprise')
-          );
-          if (filtered.length > 0) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
-            return filtered;
-          }
+          return parsed;
         }
       }
     } catch (e) {
       console.error('Failed to load saved reviews', e);
     }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_REVIEWS));
+    } catch (e) {}
     return DEFAULT_REVIEWS;
   });
 
@@ -235,15 +227,24 @@ export default function FreelanceWork() {
   const handleHelpful = (id) => {
     if (helpfulLiked[id]) return;
     setHelpfulLiked((prev) => ({ ...prev, [id]: true }));
-    setReviews((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, helpfulCount: (r.helpfulCount || 0) + 1 } : r))
-    );
+    setReviews((prev) => {
+      const updated = prev.map((r) =>
+        r.id === id ? { ...r, helpfulCount: (r.helpfulCount || 0) + 1 } : r
+      );
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch (e) {}
+      return updated;
+    });
   };
 
   const handleDeleteReview = (id) => {
     if (window.confirm('Are you sure you want to delete this review?')) {
       const updated = reviews.filter((r) => r.id !== id);
       setReviews(updated);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch (e) {}
       showToast('Review deleted successfully.');
     }
   };
@@ -362,6 +363,11 @@ export default function FreelanceWork() {
 
     const updatedReviews = [newReview, ...reviews];
     setReviews(updatedReviews);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedReviews));
+    } catch (e) {
+      console.error('Failed to save review', e);
+    }
     setIsModalOpen(false);
     setActiveCategory('All');
 
