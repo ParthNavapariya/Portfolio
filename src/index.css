@@ -511,8 +511,8 @@ body.light-theme .floating-badge {
     background: rgba(255, 255, 255, 0.92);
 }
 
-/* Balanced layout: React top-right, Django lower on the left */
-.badge-react {
+/* Balanced layout: REST API top-right, Django lower on the left */
+.badge-api {
     top: 48px;
     right: 18px;
     color: #61DAFB;
@@ -1294,7 +1294,7 @@ body.light-theme .timeline-dot {
         font-size: 0.78rem;
     }
 
-    .badge-react {
+    .badge-api {
         top: 30px;
         right: 8px;
     }

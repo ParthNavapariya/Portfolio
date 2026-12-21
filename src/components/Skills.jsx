@@ -7,7 +7,7 @@ export default function Skills() {
       title: 'Backend Development',
       icon: <Terminal size={24} className="category-icon" />,
       skills: [
-        'Python', 'Django', 'REST API', 'FastAPI',
+        'Python', 'Django', 'REST API',
       ],
       featured: true,
     },
@@ -15,7 +15,7 @@ export default function Skills() {
       title: 'Frontend Development',
       icon: <Globe size={24} className="category-icon" />,
       skills: [
-        'HTML', 'CSS', 'JavaScript', 'React',
+        'HTML', 'CSS', 'JavaScript',
       ],
     },
     {

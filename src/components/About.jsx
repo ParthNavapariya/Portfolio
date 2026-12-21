@@ -18,10 +18,10 @@ export default function About() {
               I'm Parth Navapariya, a Full Stack Developer based in Ahmedabad, Gujarat. With a strong foundation in both frontend and backend technologies, I specialize in building responsive, performant web applications from the ground up.
             </p>
             <p>
-              On the <strong>frontend</strong>, I craft clean, accessible UIs using <strong>React, HTML, CSS, and JavaScript</strong>. I care deeply about component design, responsiveness, and micro-interactions that delight users.
+              On the <strong>frontend</strong>, I craft clean, accessible UIs using <strong>HTML, CSS, and JavaScript</strong>. I care deeply about component design, responsiveness, and micro-interactions that delight users.
             </p>
             <p>
-              On the <strong>backend</strong>, I build scalable REST APIs with <strong>Python, Django, and FastAPI</strong>, backed by <strong>MySQL and SQL</strong> databases. I value clean architecture, security, and thoughtful problem-solving.
+              On the <strong>backend</strong>, I build scalable REST APIs with <strong>Python and Django</strong>, backed by <strong>MySQL and SQL</strong> databases. I value clean architecture, security, and thoughtful problem-solving.
             </p>
           </div>
 
@@ -29,12 +29,12 @@ export default function About() {
             <div className="feature-card reveal-on-scroll card-anim-1">
               <div className="card-icon"><Code size={28} /></div>
               <h3>Frontend</h3>
-              <p>React, HTML, CSS, JavaScript</p>
+              <p>HTML, CSS, JavaScript</p>
             </div>
             <div className="feature-card reveal-on-scroll card-anim-2">
               <div className="card-icon"><Terminal size={28} /></div>
               <h3>Backend</h3>
-              <p>Python, Django, FastAPI, REST APIs</p>
+              <p>Python, Django, REST APIs</p>
             </div>
             <div className="feature-card reveal-on-scroll card-anim-3">
               <div className="card-icon"><Database size={28} /></div>

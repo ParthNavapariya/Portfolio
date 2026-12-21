@@ -5,7 +5,7 @@ const ROLES = [
   'Full Stack Developer',
   'Python & Django Specialist',
   'Freelance Backend & API Architect',
-  'React & Modern UI Developer',
+  'Modern UI & Web Developer',
 ];
 
 export default function Hero() {
@@ -55,7 +55,7 @@ export default function Hero() {
           </h2>
 
           <p className="hero-description">
-            I build end-to-end web applications — from pixel-perfect React UIs to robust Python & Django backends. Passionate about clean code, fast performance, and great user experiences.
+            I build end-to-end web applications — from pixel-perfect responsive UIs to robust Python & Django backends. Passionate about clean code, fast performance, and great user experiences.
           </p>
 
           <div className="hero-cta">
@@ -98,8 +98,8 @@ export default function Hero() {
 
         {/* Hero Visual Card */}
         <div className="hero-visual hero-anim-scale">
-          <div className="floating-badge badge-react">
-            <code>&lt;React /&gt;</code>
+          <div className="floating-badge badge-api">
+            <code>REST API</code>
           </div>
           <div className="floating-badge badge-python">
             <i className="fa-brands fa-python"></i> Python

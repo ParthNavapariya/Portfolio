@@ -697,7 +697,7 @@ export default function FreelanceWork() {
             <span className="cta-badge">🚀 AVAILABLE FOR FREELANCE WORK</span>
             <h3 className="cta-title">Have a Project or Backend Architecture to Build?</h3>
             <p className="cta-desc">
-              Whether you need scalable Django/FastAPI REST APIs, database performance optimization,
+              Whether you need scalable Django REST APIs, database performance optimization,
               payment gateway integrations, or a full-stack web application, let's build something rock-solid together.
             </p>
             <div className="cta-buttons">
@@ -923,8 +923,8 @@ export default function FreelanceWork() {
                       value={formData.category}
                       onChange={handleInputChange}
                     >
-                      <option value="Frontend">Frontend (React / UI / Web)</option>
-                      <option value="Backend & APIs">Backend & APIs (Python / Django / FastAPI)</option>
+                      <option value="Frontend">Frontend (HTML / CSS / JS / Web)</option>
+                      <option value="Backend & APIs">Backend & APIs (Python / Django)</option>
                       <option value="Full Stack App">Full Stack App</option>
                       <option value="E-Commerce">E-Commerce</option>
                       <option value="Automation & Cloud">Automation & Cloud</option>
